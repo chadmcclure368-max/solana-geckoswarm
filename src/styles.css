@@ -1,0 +1,356 @@
+/* GeckoSwarm — Braun / Teenage Engineering Precision Industrial Instrument Aesthetic */
+:root {
+  --ceramic: #f4f4f2;
+  --panel: #ffffff;
+  --recess: #eaeae6;
+  --graphite: #181a1f;
+  --graphite-2: #3f444e;
+  --muted: #6c727f;
+  --border: #d8d9d4;
+  --border-strong: #181a1f;
+  --signal: #ff4f17;
+  --signal-bg: #fff0eb;
+  --cobalt: #1d5cff;
+  --cobalt-bg: #ebf1ff;
+  --pass: #00875a;
+  --pass-bg: #e5f5ee;
+  --veto: #d92d20;
+  --veto-bg: #fdeceb;
+  --warn: #b56500;
+  --warn-bg: #fef4e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ceramic);
+  color: var(--graphite);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.frame {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 18px 20px 44px;
+}
+
+/* Dieter Rams Top Instrument Bar */
+.chassis-top {
+  background: var(--panel);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.led-square {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--graphite);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 14px;
+  position: relative;
+}
+
+.led-square::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Hardware Switch Tabs */
+.switch-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.switch-bank {
+  display: inline-flex;
+  background: var(--recess);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.switch-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--graphite-2);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.switch-btn.active {
+  background: var(--graphite);
+  color: #ffffff;
+}
+
+/* Panels & Modular Grids */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.panel-dark {
+  background: var(--graphite);
+  color: #f4f4f2;
+  border: 1px solid var(--graphite);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.agent-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--graphite);
+  border-radius: 8px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agent-card.pass {
+  border-top-color: var(--pass);
+}
+
+.agent-card.veto {
+  border-top-color: var(--veto);
+}
+
+.agent-card.signal {
+  border-top-color: var(--signal);
+}
+
+.agent-card.cobalt {
+  border-top-color: var(--cobalt);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+  gap: 16px;
+}
+
+/* Badges & Hardware Buttons */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pill.pass {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+
+.pill.veto {
+  background: var(--veto-bg);
+  color: var(--veto);
+}
+
+.pill.signal {
+  background: var(--signal-bg);
+  color: var(--signal);
+}
+
+.pill.cobalt {
+  background: var(--cobalt-bg);
+  color: var(--cobalt);
+}
+
+.pill.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.pill.recess {
+  background: var(--recess);
+  color: var(--graphite-2);
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  color: var(--graphite);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--graphite);
+  color: #ffffff;
+}
+
+.btn.signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #ffffff;
+}
+
+.btn.signal:hover:not(:disabled) {
+  background: #e13f0c;
+}
+
+.btn.cobalt {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+}
+
+.btn.sm {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input,
+.select {
+  background: var(--panel);
+  color: var(--graphite);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--graphite);
+}
+
+.trace-row {
+  background: #22252d;
+  border: 1px solid #303540;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.code-box {
+  background: #121418;
+  color: #d8dee9;
+  border: 1px solid #2b303a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 11.5px;
+  overflow-x: auto;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer-strip {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .agent-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .agent-grid {
+    grid-template-columns: 1fr;
+  }
+  .frame {
+    padding: 12px 12px 32px;
+  }
+}
